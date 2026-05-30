@@ -253,8 +253,7 @@
           "required": [
             "enabled",
             "type",
-            "port",
-            "nodePort"
+            "port"
           ]
         }
       },
