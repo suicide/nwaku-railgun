@@ -109,6 +109,27 @@ persistence:
   enabled: false
 ```
 
+### QUIC Transport
+
+QUIC is enabled by default. It listens on UDP using the same port number as the libp2p TCP port (`service.p2p.libp2p.port`, `30000` by default). Enable the p2p service to accept inbound QUIC connections; the service then exposes both TCP and UDP on that port. Disable QUIC with:
+
+```yaml
+config:
+  quic:
+    enabled: false
+```
+
+Outbound QUIC works even when the p2p service is disabled. When `config.network.advertise.extMultiaddrOnly=true`, the QUIC address is not announced automatically. Add it explicitly if peers should dial this node over QUIC:
+
+```yaml
+config:
+  network:
+    advertise:
+      extMultiaddrs:
+        - "/dns4/waku.example.com/tcp/30000/p2p/16Uiu2..."
+        - "/dns4/waku.example.com/udp/30000/quic-v1/p2p/16Uiu2..."
+```
+
 ## Examples
 
 ### Private In-Cluster Node
@@ -197,6 +218,7 @@ config:
       extMultiaddrOnly: true
       extMultiaddrs:
         - "/dns4/waku.example.com/tcp/30000/p2p/16Uiu2..."
+        - "/dns4/waku.example.com/udp/30000/quic-v1/p2p/16Uiu2..."
         - "/dns4/waku.example.com/tcp/443/wss/p2p/16Uiu2..."
 ```
 

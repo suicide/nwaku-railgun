@@ -365,11 +365,20 @@
         "rendezvous": {
           "type": "boolean"
         },
-        "keepAlive": {
-          "type": "boolean"
-        },
         "websocketSupport": {
           "type": "boolean"
+        },
+        "quic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled"
+          ]
         },
         "maxMsgSize": {
           "type": "string",
@@ -589,8 +598,8 @@
         "relayPeerExchange",
         "relayServiceRatio",
         "rendezvous",
-        "keepAlive",
         "websocketSupport",
+        "quic",
         "maxMsgSize",
         "filterSubscriptionTimeout",
         "filterMaxPeersToServe",

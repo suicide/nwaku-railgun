@@ -17,6 +17,15 @@ spec:
       {{- if eq .Values.service.p2p.type "NodePort" }}
       nodePort: {{ .Values.service.p2p.libp2p.nodePort }}
       {{- end }}
+    {{- if .Values.config.quic.enabled }}
+    - name: quic
+      port: {{ .Values.service.p2p.libp2p.port }}
+      targetPort: quic
+      protocol: UDP
+      {{- if eq .Values.service.p2p.type "NodePort" }}
+      nodePort: {{ .Values.service.p2p.libp2p.nodePort }}
+      {{- end }}
+    {{- end }}
     - name: discv5
       port: {{ .Values.service.p2p.discv5.port }}
       targetPort: discv5

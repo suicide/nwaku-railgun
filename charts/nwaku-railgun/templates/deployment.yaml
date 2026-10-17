@@ -31,6 +31,11 @@ spec:
             - name: libp2p
               containerPort: {{ .Values.service.p2p.libp2p.port }}
               protocol: TCP
+            {{- if .Values.config.quic.enabled }}
+            - name: quic
+              containerPort: {{ .Values.service.p2p.libp2p.port }}
+              protocol: UDP
+            {{- end }}
             - name: discv5
               containerPort: {{ .Values.service.p2p.discv5.port }}
               protocol: UDP
@@ -43,13 +48,13 @@ spec:
               protocol: TCP
             {{- end }}
           env:
-            - name: WAKUNODE2_NODEKEY
+            - name: LOGOS_DELIVERY_NODE_NODEKEY
               valueFrom:
                 secretKeyRef:
                   name: {{ include "nwaku-railgun.secretName" . }}
                   key: {{ .Values.secrets.keys.nodekey }}
             {{- if .Values.config.rlnRelay.enabled }}
-            - name: WAKUNODE2_RLN_RELAY_CRED_PASSWORD
+            - name: LOGOS_DELIVERY_NODE_RLN_RELAY_CRED_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: {{ include "nwaku-railgun.secretName" . }}

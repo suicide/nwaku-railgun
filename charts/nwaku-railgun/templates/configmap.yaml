@@ -31,7 +31,6 @@ data:
     rest-port={{ .Values.service.rpc.port }}
     rest-admin={{ .Values.config.rest.admin }}
     rest-relay-cache-capacity={{ .Values.config.rest.relayCacheCapacity }}
-    keep-alive={{ .Values.config.keepAlive }}
 
     cluster-id={{ .Values.config.network.clusterId }}
     num-shards-in-network={{ .Values.config.network.numShardsInNetwork }}
@@ -56,6 +55,11 @@ data:
     discv5-udp-port={{ .Values.service.p2p.discv5.port }}
     websocket-port={{ .Values.service.websocket.port }}
     websocket-support={{ .Values.config.websocketSupport }}
+
+    quic-support={{ .Values.config.quic.enabled }}
+    {{- if .Values.config.quic.enabled }}
+    quic-port={{ .Values.service.p2p.libp2p.port }}
+    {{- end }}
 
     max-msg-size={{ .Values.config.maxMsgSize | quote }}
     filter-subscription-timeout={{ .Values.config.filterSubscriptionTimeout }}

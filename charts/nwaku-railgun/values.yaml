@@ -5,7 +5,7 @@ fullnameOverride: ""
 
 image:
   repository: wakuorg/nwaku
-  tag: v0.38.1
+  tag: v0.39.2
   pullPolicy: IfNotPresent
 
 resources:
@@ -79,8 +79,9 @@ config:
   relayPeerExchange: false
   relayServiceRatio: "80:20"
   rendezvous: true
-  keepAlive: false
   websocketSupport: true
+  quic:
+    enabled: true
   maxMsgSize: 512KiB
   filterSubscriptionTimeout: 900
   filterMaxPeersToServe: 2000

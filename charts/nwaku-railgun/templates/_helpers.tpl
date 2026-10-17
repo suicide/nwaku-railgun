@@ -110,6 +110,12 @@ true
 {{- if and .Values.service.p2p.enabled (eq .Values.service.p2p.type "NodePort") (not .Values.service.p2p.discv5.nodePort) -}}
 {{- fail "service.p2p.discv5.nodePort is required when service.p2p.type=NodePort" -}}
 {{- end -}}
+{{- if and .Values.config.quic.enabled (eq (int .Values.service.p2p.discv5.port) (int .Values.service.p2p.libp2p.port)) -}}
+{{- fail "service.p2p.discv5.port must differ from service.p2p.libp2p.port when config.quic.enabled=true" -}}
+{{- end -}}
+{{- if and .Values.config.quic.enabled .Values.service.p2p.enabled (eq .Values.service.p2p.type "NodePort") (eq (int .Values.service.p2p.discv5.nodePort) (int .Values.service.p2p.libp2p.nodePort)) -}}
+{{- fail "service.p2p.discv5.nodePort must differ from service.p2p.libp2p.nodePort when config.quic.enabled=true and service.p2p.type=NodePort" -}}
+{{- end -}}
 {{- if and (include "nwaku-railgun.websocketServiceNeeded" .) (not (or (eq .Values.service.websocket.type "ClusterIP") (eq .Values.service.websocket.type "NodePort") (eq .Values.service.websocket.type "LoadBalancer"))) -}}
 {{- fail "service.websocket.type must be one of ClusterIP, NodePort, or LoadBalancer" -}}
 {{- end -}}
