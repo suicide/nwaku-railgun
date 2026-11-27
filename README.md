@@ -332,7 +332,7 @@ config:
 
 ## DNS-Based Multiaddrs
 
-`nwaku` resolves `/dns4`, `/dns6`, and `/dnsaddr` peers using its own resolver settings. If `config.network.dnsAddrsNameServers` is unset, v0.40.0 uses the pod resolver (`/etc/resolv.conf`). In Kubernetes that is cluster DNS, so cluster-local names such as `*.svc.cluster.local` resolve without extra configuration. Set `config.network.dnsAddrsNameServers` only to bypass cluster DNS.
+`nwaku` resolves `/dns4`, `/dns6`, and `/dnsaddr` peers using its own resolver settings. If `config.network.dnsAddrsNameServers` is unset, v0.40.0 and later use the pod resolver (`/etc/resolv.conf`). In Kubernetes that is cluster DNS, so cluster-local names such as `*.svc.cluster.local` resolve without extra configuration. Set `config.network.dnsAddrsNameServers` only to bypass cluster DNS.
 
 Pin resolvers explicitly:
 
@@ -350,9 +350,18 @@ This renders to:
 dns-addrs-name-server=["10.96.0.10", "1.1.1.1"]
 ```
 
-## Upgrading to nwaku v0.40.0
+## Upgrading to nwaku v0.41.0
 
-The default image is `quay.io/wakuorg/nwaku-pr:v0.40.0`. Docker Hub does not publish this tag. The container entrypoint is `/usr/bin/logosdeliverynode`, which this chart already invokes through the image entrypoint.
+The default image is `quay.io/wakuorg/nwaku-pr:v0.41.0`. Docker Hub does not publish this tag. The container entrypoint is `/usr/bin/logosdeliverynode`, which this chart already invokes through the image entrypoint.
+
+Rendered config is unchanged from v0.40.0. The notes below still apply.
+
+- Filter pushes reuse one stream per subscriber. On v0.40.0, filter over QUIC stopped after about 100 messages.
+- Store-sync, off unless set, now syncs only with peers that advertise the same shard set.
+- `--log-output` is new and optional. Unset keeps stdout, which is what this chart uses.
+- `--max-pure-libp2p-peers` is accepted and ignored, and removed in v0.42.0. This chart does not render it.
+
+## Upgrading to nwaku v0.40.0
 
 - Peer multiaddrs render as `entry-node`. `staticnode` is deprecated and removed in v0.42.0. `config.network.staticNodes` and `additionalStaticNodes` are unchanged.
 - `relay-peer-exchange` and `rln-relay-dynamic` are omitted unless set to `true`. Both are obsolete. On-chain RLN is the only mode. Setting either to `true` still renders the key, and nwaku warns.

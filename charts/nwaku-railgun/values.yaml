@@ -5,7 +5,7 @@ fullnameOverride: ""
 
 image:
   repository: quay.io/wakuorg/nwaku-pr
-  tag: v0.40.0
+  tag: v0.41.0
   pullPolicy: IfNotPresent
 
 resources:
