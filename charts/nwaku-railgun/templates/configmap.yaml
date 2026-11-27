@@ -8,7 +8,9 @@ data:
   config.toml: |
     {{- $staticNodes := concat .Values.config.network.additionalStaticNodes .Values.config.network.staticNodes }}
     rln-relay={{ .Values.config.rlnRelay.enabled }}
+    {{- if .Values.config.rlnRelay.dynamic }}
     rln-relay-dynamic={{ .Values.config.rlnRelay.dynamic }}
+    {{- end }}
     rln-relay-eth-client-address={{ .Values.config.rlnRelay.ethClientAddress | toJson }}
     rln-relay-cred-path={{ .Values.config.rlnRelay.credPath | quote }}
     rln-relay-user-message-limit={{ .Values.config.rlnRelay.userMessageLimit }}
@@ -21,7 +23,9 @@ data:
     store-message-db-url={{ .Values.config.storeMessageDbUrl | quote }}
     filter={{ .Values.config.filter }}
     lightpush={{ .Values.config.lightpush }}
+    {{- if .Values.config.relayPeerExchange }}
     relay-peer-exchange={{ .Values.config.relayPeerExchange }}
+    {{- end }}
     relay-service-ratio={{ .Values.config.relayServiceRatio | quote }}
 
     rendezvous={{ .Values.config.rendezvous }}
@@ -39,7 +43,7 @@ data:
     dns-addrs-name-server={{ .Values.config.network.dnsAddrsNameServers | toJson }}
     {{- end }}
 
-    staticnode={{ $staticNodes | toJson }}
+    entry-node={{ $staticNodes | toJson }}
 
     dns-discovery-url={{ .Values.config.network.dnsDiscoveryUrl | quote }}
     discv5-discovery={{ .Values.config.network.discv5Discovery }}

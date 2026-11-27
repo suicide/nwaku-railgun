@@ -332,9 +332,9 @@ config:
 
 ## DNS-Based Multiaddrs
 
-`nwaku` resolves `/dns4`, `/dns6`, and `/dnsaddr` peers using its own resolver settings. If `config.network.dnsAddrsNameServers` is unset, `nwaku` defaults to Cloudflare resolvers `1.1.1.1` and `1.0.0.1`. In Kubernetes, set `config.network.dnsAddrsNameServers` to your cluster DNS service IP when those peers should resolve against cluster-local names such as `*.svc.cluster.local`.
+`nwaku` resolves `/dns4`, `/dns6`, and `/dnsaddr` peers using its own resolver settings. If `config.network.dnsAddrsNameServers` is unset, v0.40.0 uses the pod resolver (`/etc/resolv.conf`). In Kubernetes that is cluster DNS, so cluster-local names such as `*.svc.cluster.local` resolve without extra configuration. Set `config.network.dnsAddrsNameServers` only to bypass cluster DNS.
 
-Example:
+Pin resolvers explicitly:
 
 ```yaml
 config:
@@ -349,6 +349,16 @@ This renders to:
 ```toml
 dns-addrs-name-server=["10.96.0.10", "1.1.1.1"]
 ```
+
+## Upgrading to nwaku v0.40.0
+
+The default image is `quay.io/wakuorg/nwaku-pr:v0.40.0`. Docker Hub does not publish this tag. The container entrypoint is `/usr/bin/logosdeliverynode`, which this chart already invokes through the image entrypoint.
+
+- Peer multiaddrs render as `entry-node`. `staticnode` is deprecated and removed in v0.42.0. `config.network.staticNodes` and `additionalStaticNodes` are unchanged.
+- `relay-peer-exchange` and `rln-relay-dynamic` are omitted unless set to `true`. Both are obsolete. On-chain RLN is the only mode. Setting either to `true` still renders the key, and nwaku warns.
+- With autosharding, `config.network.shards` limits the relay mesh. The default `shards: [1]` joins `/waku/2/rs/5/1` only. On v0.39.2 that setting joined shards 0–5. List `[0, 1, 2, 3, 4, 5]` to restore that mesh. The schema requires at least one shard.
+- Store-sync uses the WAKU-SYNC wire format. A v0.40.0 node cannot store-sync with v0.39 peers. Local SQLite queries are unaffected.
+- These rendered keys still apply and warn, and are removed in v0.42.0: `filter-subscription-timeout`, `filter-max-peers-to-serve`, `peer-store-capacity`, and `ext-multiaddr-only`. There is no replacement for `ext-multiaddr-only`.
 
 ## Development
 

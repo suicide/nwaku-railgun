@@ -4,8 +4,8 @@ nameOverride: ""
 fullnameOverride: ""
 
 image:
-  repository: wakuorg/nwaku
-  tag: v0.39.2
+  repository: quay.io/wakuorg/nwaku-pr
+  tag: v0.40.0
   pullPolicy: IfNotPresent
 
 resources:
