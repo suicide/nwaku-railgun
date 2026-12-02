@@ -1,3 +1,7 @@
+# Switch consumed by parent charts through a dependency condition. Standalone
+# installs render the same resources regardless of this value.
+enabled: true
+
 replicaCount: 1
 
 nameOverride: ""

@@ -3,6 +3,9 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "enabled": {
+      "type": "boolean"
+    },
     "replicaCount": {
       "type": "integer",
       "minimum": 1
