@@ -350,9 +350,13 @@ This renders to:
 dns-addrs-name-server=["10.96.0.10", "1.1.1.1"]
 ```
 
-## Upgrading to nwaku v0.41.0
+## Upgrading to nwaku v0.41.1
 
-The default image is `quay.io/wakuorg/nwaku-pr:v0.41.0`. Docker Hub does not publish this tag. The container entrypoint is `/usr/bin/logosdeliverynode`, which this chart already invokes through the image entrypoint.
+The default image is `quay.io/wakuorg/nwaku-pr:v0.41.1`. Docker Hub does not publish this tag. The container entrypoint is `/usr/bin/logosdeliverynode`, which this chart already invokes through the image entrypoint.
+
+Rendered config is unchanged from v0.41.0. The v0.41.0 notes still apply.
+
+## Upgrading to nwaku v0.41.0
 
 Rendered config is unchanged from v0.40.0. The notes below still apply.
 
